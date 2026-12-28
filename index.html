@@ -3,75 +3,157 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f3ee">
-  <title>黃妤蓁｜個人介紹</title>
+  <meta name="theme-color" content="#fff2f6">
+  <title>黃妤蓁｜我的小天地</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
+      padding: 42px 18px;
       display: grid;
       place-items: center;
-      padding: 32px 18px;
+      overflow-x: hidden;
       font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      color: #38332f;
-      background: linear-gradient(135deg, #f8eee7, #f2e9df 55%, #e9eee8);
+      color: #554653;
+      background:
+        radial-gradient(circle at 12% 15%, #ffe0eb 0 9%, transparent 9.5%),
+        radial-gradient(circle at 88% 82%, #e9e2ff 0 12%, transparent 12.5%),
+        linear-gradient(135deg, #fff4f6, #f7f0ff 55%, #fff8ec);
     }
+    .page { width: min(100%, 520px); position: relative; }
+    .sparkle {
+      position: absolute;
+      z-index: 2;
+      color: #e6a9c2;
+      font-size: 26px;
+      animation: twinkle 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .s1 { top: 20px; left: 2px; }
+    .s2 { top: 105px; right: -5px; animation-delay: .8s; }
+    .s3 { bottom: 90px; left: -12px; animation-delay: 1.4s; }
+    @keyframes twinkle { 0%,100% { transform: scale(.85) rotate(-8deg); opacity: .55; } 50% { transform: scale(1.15) rotate(10deg); opacity: 1; } }
     .profile {
-      width: min(100%, 460px);
-      padding: 38px 30px;
+      position: relative;
+      padding: 38px 30px 28px;
       text-align: center;
-      background: rgba(255, 255, 255, .88);
-      border: 1px solid rgba(120, 100, 80, .12);
-      border-radius: 28px;
-      box-shadow: 0 18px 55px rgba(83, 65, 48, .12);
+      background: rgba(255,255,255,.88);
+      border: 2px solid #fff;
+      border-radius: 34px;
+      box-shadow: 0 18px 55px rgba(139, 103, 133, .15);
+      backdrop-filter: blur(8px);
     }
+    .top-tag {
+      display: inline-block;
+      padding: 7px 15px;
+      color: #b46f91;
+      background: #fff0f5;
+      border: 1px dashed #e9b5ca;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: .16em;
+      margin-bottom: 20px;
+    }
+    .avatar-wrap { position: relative; display: inline-block; }
     .avatar {
-      width: 172px;
-      height: 172px;
+      display: block;
+      width: 168px;
+      height: 168px;
       object-fit: cover;
       object-position: center;
-      border-radius: 24px;
-      border: 5px solid #fff;
-      box-shadow: 0 8px 24px rgba(70, 55, 42, .16);
+      border-radius: 27px;
+      border: 6px solid #fff;
+      outline: 2px solid #f1c8d9;
+      box-shadow: 0 9px 25px rgba(120, 83, 111, .17);
     }
-    .eyebrow {
-      margin: 24px 0 8px;
-      color: #a27c63;
-      font-size: 12px;
-      letter-spacing: .22em;
+    .avatar-heart {
+      position: absolute;
+      right: -15px;
+      bottom: -12px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #ffe3ed;
+      border: 3px solid white;
+      font-size: 19px;
     }
-    h1 { margin: 0; font-size: 30px; letter-spacing: .08em; }
-    .class-name { margin: 10px 0 26px; color: #897d73; font-size: 15px; }
+    .eyebrow { margin: 25px 0 7px; color: #c18aa5; font-size: 11px; letter-spacing: .28em; }
+    h1 { margin: 0; color: #72576e; font-size: 32px; letter-spacing: .1em; }
+    .class-name { margin: 11px 0 22px; color: #9b8799; font-size: 14px; }
+    .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+    .chip { padding: 7px 12px; border-radius: 999px; font-size: 12px; color: #926c88; background: #f8edf7; }
+    .chip:nth-child(2) { color: #a4775e; background: #fff2e8; }
+    .chip:nth-child(3) { color: #718b86; background: #edf7f3; }
     .intro {
-      padding: 22px 20px;
+      padding: 21px 20px;
       text-align: left;
-      line-height: 1.9;
-      background: #faf6f1;
-      border-radius: 18px;
+      line-height: 1.85;
+      background: #fff9fc;
+      border: 1px solid #f5e4ed;
+      border-radius: 22px;
     }
-    .intro h2 { margin: 0 0 10px; font-size: 16px; color: #8f6d57; }
-    .intro p { margin: 6px 0; font-size: 14px; }
-    .footer { margin: 22px 0 0; color: #a99b90; font-size: 12px; letter-spacing: .12em; }
+    .intro h2 { margin: 0 0 13px; text-align: center; color: #a66f8e; font-size: 16px; letter-spacing: .08em; }
+    .detail { display: flex; align-items: flex-start; gap: 10px; margin: 11px 0; font-size: 14px; }
+    .detail .emoji { flex: 0 0 25px; font-size: 17px; }
+    .detail p { margin: 0; }
+    .note {
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #f5f1ff;
+      color: #88799d;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .footer { margin: 23px 0 0; color: #c39bb0; font-size: 11px; letter-spacing: .18em; }
     @media (max-width: 380px) {
-      .profile { padding: 30px 20px; }
-      .avatar { width: 148px; height: 148px; }
+      .profile { padding: 30px 19px 24px; }
+      .avatar { width: 145px; height: 145px; }
+      h1 { font-size: 28px; }
     }
+    @media (prefers-reduced-motion: reduce) { .sparkle { animation: none; } }
   </style>
 </head>
 <body>
-  <main class="profile">
-    <img class="avatar" src="./IMG_9395.PNG" alt="黃妤蓁的個人照片">
-    <p class="eyebrow">MY PROFILE</p>
-    <h1>黃妤蓁</h1>
-    <p class="class-name">班級｜食一仁</p>
-    <section class="intro">
-      <h2>關於我</h2>
-      <p>🍰 <strong>興趣：</strong>喜歡烘焙，享受製作甜點的過程。</p>
-      <p>🧵 <strong>手作：</strong>有些手作還不太擅長，還在慢慢學習中。</p>
-      <p>🎮 <strong>遊戲：</strong>平常也喜歡玩《特戰英豪》（瓦）。</p>
+  <main class="page">
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">♡</span>
+    <span class="sparkle s3">✧</span>
+    <section class="profile">
+      <div class="top-tag">୨୧ WELCOME TO MY PAGE ୨୧</div>
+      <div class="avatar-wrap">
+        <img class="avatar" src="./IMG_9395.PNG" alt="黃妤蓁的個人照片">
+        <span class="avatar-heart">♡</span>
+      </div>
+      <p class="eyebrow">A LITTLE ABOUT ME</p>
+      <h1>黃妤蓁</h1>
+      <p class="class-name">♡　班級｜食一仁　♡</p>
+      <div class="chips">
+        <span class="chip">🍰 烘焙控</span>
+        <span class="chip">🎀 手作新手</span>
+        <span class="chip">🎮 瓦玩家</span>
+      </div>
+      <div class="intro">
+        <h2>☁️ 關於我的小介紹 ☁️</h2>
+        <div class="detail">
+          <span class="emoji">🧁</span>
+          <p><strong>喜歡的事：</strong>喜歡烘焙，享受做甜點的樂趣！</p>
+        </div>
+        <div class="detail">
+          <span class="emoji">🧶</span>
+          <p><strong>手作日常：</strong>有些手作還不太擅長，但我會慢慢練習。</p>
+        </div>
+        <div class="detail">
+          <span class="emoji">🎮</span>
+          <p><strong>休閒時間：</strong>也喜歡玩《特戰英豪》（瓦）！</p>
+        </div>
+      </div>
+      <p class="note">希望每天都能解鎖一點新技能，<br>也把生活過得甜甜的 ✨</p>
+      <p class="footer">THANK YOU FOR VISITING ♡</p>
     </section>
-    <p class="footer">NICE TO MEET YOU ♡</p>
   </main>
 </body>
 </html>
